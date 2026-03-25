@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ε.Δ.ΠΑ | Πεζοπορίες Πάρνηθας</title>
+
+  <style>
+    :root {
+      --bg: #eef3ef;
+      --card: rgba(255,255,255,0.96);
+      --text: #203126;
+      --muted: #5c6e63;
+      --green: #708654;
+      --green-dark: #556740;
+      --green-soft: #e7efe1;
+      --line: rgba(112,134,84,0.18);
+      --shadow: 0 18px 42px rgba(35, 53, 42, 0.12);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --max: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(112,134,84,0.10), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(112,134,84,0.12), transparent 24%),
+        linear-gradient(180deg, #f6faf5 0%, #edf3ee 100%);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      min-height: 290px;
+      background:
+        linear-gradient(180deg, rgba(18,29,22,0.10), rgba(18,29,22,0.52)),
+        url('https://www.drasiparnithas.gr/wp-content/uploads/2026/03/hiking_banner.webp') center/cover no-repeat;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.14), transparent 28%),
+        linear-gradient(135deg, rgba(0,0,0,0.00), rgba(0,0,0,0.22));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding-bottom: 10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.26);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      color: #fff;
+      font-family: Impact, "Arial Black", Arial, sans-serif;
+      font-size: clamp(36px, 5.3vw, 76px);
+      line-height: 0.98;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow:
+        0 2px 0 rgba(0,0,0,0.28),
+        0 4px 0 rgba(0,0,0,0.22),
+        0 10px 24px rgba(0,0,0,0.38);
+      -webkit-text-stroke: 1px rgba(255,255,255,0.22);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+    }
+
+    .cta-primary {
+      background: #ffffff;
+      color: var(--green-dark);
+    }
+
+    .cta-secondary {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.26);
+      backdrop-filter: blur(4px);
+    }
+
+    .content-grid {
+      display: block;
+      margin-top: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 18px 18px 6px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.1;
+    }
+
+    .panel-subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .cards {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .form-panel {
+      grid-column: 1 / -1;
+    }
+
+
+
+    .form-panel {
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #fbfcfa 0%, #f2f6ef 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 12px;
+    }
+
+    .form-panel h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .form-panel p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid rgba(112,134,84,0.18);
+      background: #fff;
+      color: var(--green-dark);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    }
+
+    .form-frame-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(112,134,84,0.18);
+      background: #fff;
+    }
+
+    .form-frame {
+      width: 100%;
+      height: 700px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    .icon-card {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      min-height: 92px;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .icon-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+    }
+
+    .icon-card img {
+      width: 100%;
+      height: 92px;
+      object-fit: contain;
+      display: block;
+      background: #f7faf5;
+      padding: 8px 10px;
+    }
+
+    .icon-card .label {
+      display: none;
+    }
+
+    .info-box {
+      margin-top: 4px;
+      background: linear-gradient(180deg, #fbfcfa 0%, #f2f6ef 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(112,134,84,0.12);
+      font-size: 13px;
+    }
+
+    .info-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-list strong {
+      color: var(--green-dark);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 12px 6px 0;
+    }
+
+    @media (max-width: 980px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 12px 10px 22px;
+      }
+
+      .hero {
+        min-height: 330px;
+        padding: 18px 14px;
+      }
+
+      .panel-title {
+        font-size: 21px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .info-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    .hero-inner {
+      max-width: 640px;
+    }
+
+    .panel-title {
+      letter-spacing: -0.01em;
+    }
+
+    .form-panel p {
+      line-height: 1.45;
+    }
+
+    footer {
+      opacity: 0.9;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-inner">
+
+        <div class="eyebrow">Ε.Δ.ΠΑ • Πεζοπορίες Πάρνηθας</div>
+
+        <h1>Πεζοπορίες</h1>
+
+        <div class="hero-actions">
+          <a class="cta cta-primary" href="https://script.google.com/macros/s/AKfycbydy0_qrIvaW47l4G2TzlTyPT2qnyhFVZoF-X-prCRKr3wtYG4uvlHSEe4WkHBlTWzC/exec" target="_blank" rel="noopener noreferrer">
+            Δήλωση συμμετοχής
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <aside class="panel">
+        <div class="cards">
+          <div class="form-panel" id="formSection">
+            <h3>Φόρμα συμμετοχής</h3>
+            <p>
+              Η φόρμα εμφανίζεται μέσα στη σελίδα. Αν σε κάποια συσκευή δεν φορτώσει,
+              χρησιμοποίησε το κουμπί για άνοιγμα σε νέα καρτέλα.
+            </p>
+
+            <div class="form-actions">
+              <a class="mini-cta" href="https://script.google.com/macros/s/AKfycbydy0_qrIvaW47l4G2TzlTyPT2qnyhFVZoF-X-prCRKr3wtYG4uvlHSEe4WkHBlTWzC/exec" target="_blank" rel="noopener noreferrer">Άνοιγμα φόρμας</a>
+              </div>
+
+            <div class="form-frame-wrap">
+              <iframe
+                class="form-frame"
+                src="https://script.google.com/macros/s/AKfycbydy0_qrIvaW47l4G2TzlTyPT2qnyhFVZoF-X-prCRKr3wtYG4uvlHSEe4WkHBlTWzC/exec"
+                title="Φόρμα πεζοπορίας Ε.Δ.ΠΑ"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+          <a class="icon-card" href="#" data-edit-link="WEATHER_URL">
+            <img src="https://www.drasiparnithas.gr/wp-content/uploads/2026/03/weather.webp" alt="Κουμπί καιρού" />
+            </a>
+
+          <a class="icon-card" href="#" data-edit-link="CAMERAS_URL">
+            <img src="https://www.drasiparnithas.gr/wp-content/uploads/2026/03/live-cameras.webp" alt="Κουμπί live καμερών" />
+            </a>
+
+          <a class="icon-card" href="kanonismos_ethnikou_drymou_parnithas.html" data-edit-link="REGULATION_URL" target="_blank" rel="noopener noreferrer">
+            <img src="https://www.drasiparnithas.gr/wp-content/uploads/2026/03/regulation.webp" alt="Κουμπί κανονισμού" />
+            </a>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      Εθελοντική Δράση Πάρνηθας • GitHub Pages landing page με embedded φόρμα
+    </footer>
+  </div>
+
+  <script>
+    const WEATHER_URL = "#";
+    const CAMERAS_URL = "https://edpadraseis.github.io/parnitha_cameras/";
+    const REGULATION_URL = "kanonismos_ethnikou_drymou_parnithas.html";
+
+    document.querySelectorAll('[data-edit-link]').forEach((el) => {
+      const key = el.getAttribute('data-edit-link');
+      if (key === 'WEATHER_URL') el.href = WEATHER_URL;
+      if (key === 'CAMERAS_URL') el.href = CAMERAS_URL;
+      if (key === 'REGULATION_URL') el.href = REGULATION_URL;
+    });
+  </script>
+</body>
+</html>
